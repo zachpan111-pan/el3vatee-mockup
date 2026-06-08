@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL3VATEE — Believe it to achieve it.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --bg-alt:#F0EDE7;
+    --paper:#F4F1EC;
+    --ink:#1C1A17;
+    --ink-soft:#6B665F;
+    --accent:#9A7D4F;
+    --line:#E4DFD6;
+    --dark:#16140F;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+  .serif{font-family:'Newsreader',Georgia,serif;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ── SCROLL REVEAL ── */
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(var(--revY,28px));
+      transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),color .2s ease,border-color .2s ease,gap .2s ease;
+      will-change:opacity,transform;}
+    .reveal.in{opacity:1;transform:none;}
+  }
+
+  /* ── WORDMARK ── */
+  .wordmark{font-weight:800;letter-spacing:0.16em;font-size:19px;line-height:1;white-space:nowrap;user-select:none;}
+  .wordmark .three{font-family:'Newsreader',serif;font-style:italic;font-weight:500;}
+
+  /* ── PHOTO FRAME (img with graceful fallback) ── */
+  .frame{position:relative;overflow:hidden;background:linear-gradient(160deg,#e9e5de,#d8d2c8);}
+  .frame.dark{background:linear-gradient(160deg,#221f1a,#16140f);}
+  .frame::before{content:"";position:absolute;inset:0;z-index:1;
+    background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.022) 0,rgba(0,0,0,.022) 1px,transparent 1px,transparent 8px);}
+  .frame.dark::before{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 8px);}
+  .frame img{position:relative;z-index:2;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+  .frame .img-label{display:none;position:absolute;left:16px;bottom:14px;z-index:3;
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(28,26,23,.45);}
+  .frame.dark .img-label{color:rgba(255,255,255,.5);}
+
+  /* ── NAV ── */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px clamp(20px,5vw,56px);
+    transition:background .35s ease,box-shadow .35s ease,padding .35s ease,color .35s ease;
+    background:linear-gradient(180deg,rgba(12,10,6,.46),rgba(12,10,6,0));
+    color:#fff;}
+  .nav .wordmark{color:#fff;}
+  .nav.solid .wordmark{color:var(--ink);}
+  .nav.solid{background:rgba(250,249,246,.92);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line);padding-top:16px;padding-bottom:16px;}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;
+    position:relative;color:rgba(255,255,255,.92);transition:color .2s ease;}
+  .nav-links a:hover{color:#fff;}
+  .nav.solid .nav-links a{color:var(--ink-soft);}
+  .nav.solid .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--accent);transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:30px;}
+  .cart{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:rgba(255,255,255,.85);transition:color .2s ease;}
+  .nav.solid .cart{color:var(--ink-soft);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;color:#fff;}
+  .nav.solid .burger{color:var(--ink);}
+  .burger span{display:block;width:23px;height:2px;background:currentColor;}
+
+  /* ── HERO ── */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100vh;}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;
+    padding:120px clamp(20px,5vw,56px) 80px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:11px;margin-bottom:30px;}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(154,125,79,.5);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(154,125,79,.45);}70%{box-shadow:0 0 0 9px rgba(154,125,79,0);}100%{box-shadow:0 0 0 0 rgba(154,125,79,0);}}
+  .hero h1{font-size:clamp(48px,6.5vw,82px);font-weight:500;line-height:1.04;letter-spacing:-.02em;margin-bottom:34px;text-wrap:balance;}
+  .hero h1 em{font-family:'Newsreader',serif;font-style:italic;font-weight:400;}
+  .hero-ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.07em;cursor:pointer;transition:all .2s ease;}
+  .btn-primary{background:var(--ink);color:var(--bg);padding:16px 30px;}
+  .btn-primary:hover{background:#000;transform:translateY(-2px);}
+  .btn-link{border-bottom:1px solid var(--ink);padding-bottom:4px;}
+  .btn-link:hover{color:var(--accent);border-color:var(--accent);}
+  .hero-photo{position:relative;min-height:100vh;}
+  .hero-photo::after{content:"";position:absolute;top:0;left:0;right:0;height:180px;z-index:3;
+    background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0));pointer-events:none;}
+  .hero-photo .vtag{position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(90deg);
+    transform-origin:right center;z-index:4;font-family:'JetBrains Mono',monospace;font-size:11px;
+    letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap;}
+
+  /* ── SECTION SHELL ── */
+  .section{padding:104px clamp(20px,5vw,56px);}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:46px;gap:24px;}
+  .section-head .lead{display:flex;flex-direction:column;gap:10px;}
+  .section-head .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);}
+  .section-head h2{font-size:34px;font-weight:500;letter-spacing:-.015em;line-height:1;}
+  .section-head h2 em{font-family:'Newsreader',serif;font-style:italic;font-weight:400;}
+  .view-all{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:4px;white-space:nowrap;transition:color .2s ease,border-color .2s ease;}
+  .view-all:hover{color:var(--accent);border-color:var(--accent);}
+
+  /* ── PRODUCT GRID ── */
+  .grid{display:grid;gap:22px;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .card{cursor:pointer;}
+  .card .frame{aspect-ratio:4/5;}
+  .card:hover .frame img{transform:scale(1.045);}
+  .card-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:12px;}
+  .card-meta .name{font-weight:600;font-size:15px;}
+  .card-meta .price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);}
+
+  /* ── ATHLETE SPOTLIGHT (peak) ── */
+  .athlete{background:var(--dark);color:#f2efe9;padding:128px clamp(20px,5vw,56px);position:relative;overflow:hidden;}
+  .athlete::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 18%,rgba(154,125,79,.10),transparent 52%);pointer-events:none;}
+  .athlete-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1320px;margin:0 auto;}
+  .athlete-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;}
+  .athlete h2{font-size:clamp(40px,5vw,68px);font-weight:500;line-height:1;letter-spacing:-.02em;margin-bottom:22px;}
+  .athlete h2 em{font-family:'Newsreader',serif;font-style:italic;font-weight:400;display:block;}
+  .athlete-stats{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,233,.55);margin-bottom:40px;}
+  .athlete-quote{font-family:'Newsreader',serif;font-style:italic;font-size:23px;line-height:1.5;
+    color:rgba(242,239,233,.9);border-left:2px solid var(--accent);padding-left:20px;margin-bottom:42px;max-width:460px;}
+  .athlete-cta{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:3px;display:inline-flex;gap:8px;transition:gap .2s ease;}
+  .athlete-cta:hover{gap:14px;}
+  .athlete-photo{aspect-ratio:4/5;}
+
+  /* ── FOUNDER ── */
+  .founder{background:var(--bg-alt);}
+
+  /* ── EMAIL SIGNUP ── */
+  .signup{background:var(--dark);color:#f2efe9;padding:128px clamp(20px,5vw,56px);text-align:center;}
+  .signup-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
+  .signup h2{font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.02em;line-height:1.02;margin-bottom:20px;}
+  .signup h2 em{font-family:'Newsreader',serif;font-style:italic;font-weight:400;}
+  .signup p{color:rgba(242,239,233,.6);font-size:16px;margin-bottom:44px;}
+  .signup-form{display:flex;align-items:center;max-width:480px;margin:0 auto;border-bottom:1px solid rgba(242,239,233,.28);}
+  .signup-form input{flex:1;background:transparent;border:none;outline:none;color:#f2efe9;font-family:'Inter',sans-serif;font-size:16px;padding:14px 4px;}
+  .signup-form input::placeholder{color:rgba(242,239,233,.35);}
+  .signup-form button{background:transparent;border:none;cursor:pointer;font-family:'JetBrains Mono',monospace;
+    font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:14px 4px 14px 18px;white-space:nowrap;transition:opacity .2s ease;}
+  .signup-form button:hover{opacity:.7;}
+
+  /* ── FOOTER ── */
+  .footer{background:var(--dark);color:#f2efe9;padding:48px clamp(20px,5vw,56px) 0;}
+  .footer-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:32px;}
+  .footer-links{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(242,239,233,.7);display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-social{display:flex;gap:18px;align-items:center;}
+  .footer-social a{display:flex;color:rgba(242,239,233,.75);transition:color .2s ease;}
+  .footer-social a:hover{color:var(--accent);}
+  .footer-social svg{width:18px;height:18px;fill:currentColor;display:block;}
+  .footer-legal{border-top:1px solid rgba(242,239,233,.1);text-align:center;
+    font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(242,239,233,.32);
+    padding:22px 0 28px;text-transform:uppercase;}
+
+  /* ── MOBILE ── */
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .nav-right .cart{display:none;}
+    .nav{padding:18px 20px;}
+    .hero{grid-template-columns:1fr;min-height:0;}
+    .hero-text{padding:116px 20px 64px;order:2;}
+    .hero-photo{min-height:0;aspect-ratio:4/5;order:1;}
+    .hero h1{font-size:clamp(40px,11vw,56px);}
+    .hero-photo .vtag{display:none;}
+    .section{padding:72px 20px;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-3{grid-template-columns:1fr;}
+    .athlete{padding:80px 20px;}
+    .athlete-grid{grid-template-columns:1fr;gap:48px;}
+    .athlete-photo{order:-1;}
+    .signup{padding:80px 20px;}
+    .footer-row{flex-direction:column;text-align:center;gap:26px;}
+  }
+  @media(max-width:560px){
+    .section-head{flex-direction:column;align-items:flex-start;gap:16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="wordmark">EL<span class="three">3</span>VATEE</a>
+  <div class="nav-links">
+    <a href="#drop">Shop</a>
+    <a href="#athlete">Athletes</a>
+    <a href="#founder">About</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="cart">Cart (0)</a>
+    <div class="burger" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" data-screen-label="Hero">
+  <div class="hero-text">
+    <div class="eyebrow"><span class="dot"></span>The Marcus Drop — Live Now</div>
+    <h1>Believe it to<br><em>achieve it.</em></h1>
+    <div class="hero-ctas">
+      <a href="#drop" class="btn btn-primary">Shop the Drop →</a>
+      <a href="#athlete" class="btn btn-link">Meet Marcus →</a>
+    </div>
+  </div>
+  <div class="hero-photo frame dark">
+    <img alt="" src="assets/img-04.jpg" onerror="picFallback(this,'hero',1100,1375)">
+    <span class="vtag">EST · 2026 · @EL3VATEE_</span>
+  </div>
+</header>
+
+<!-- FEATURED DROP -->
+<section class="section" id="drop" data-screen-label="Featured Drop">
+  <div class="section-head">
+    <div class="lead">
+      <span class="kicker">Marcus's Drop</span>
+      <h2>Featured <em>drop</em></h2>
+    </div>
+    <a href="#" class="view-all mono">View All →</a>
+  </div>
+  <div class="grid grid-4">
+    <a class="card">
+      <div class="frame dark"><img alt="" src="assets/img-08.jpg" onerror="picFallback(this,'d1',700,875)"><span class="img-label">Tee · 01</span></div>
+      <div class="card-meta"><span class="name">Mindset Heavyweight Tee</span><span class="price">$48</span></div>
+    </a>
+    <a class="card">
+      <div class="frame"><img alt="" src="assets/img-02.jpg" onerror="picFallback(this,'d2',700,875)"><span class="img-label">Hoodie · 02</span></div>
+      <div class="card-meta"><span class="name">El3vatee Signature Hoodie</span><span class="price">$94</span></div>
+    </a>
+    <a class="card">
+      <div class="frame"><img alt="" src="assets/img-06.jpg" onerror="picFallback(this,'d3',700,875)"><span class="img-label">Short · 03</span></div>
+      <div class="card-meta"><span class="name">Training Mesh Short</span><span class="price">$52</span></div>
+    </a>
+    <a class="card">
+      <div class="frame dark"><img alt="" src="assets/img-09.jpg" onerror="picFallback(this,'d4',700,875)"><span class="img-label">Cap · 04</span></div>
+      <div class="card-meta"><span class="name">Believe Structured Cap</span><span class="price">$36</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- ATHLETE SPOTLIGHT -->
+<section class="athlete" id="athlete" data-screen-label="Athlete Spotlight">
+  <div class="athlete-grid">
+    <div class="athlete-text">
+      <div class="athlete-eyebrow">The Athlete</div>
+      <h2>Marcus<em>Thompson</em></h2>
+      <div class="athlete-stats">Featured Athlete · Drop 01</div>
+      <p class="athlete-quote">"Every rep is a promise I make to the version of me that's still coming. The work doesn't lie."</p>
+      <a href="#" class="athlete-cta">See His Collection →</a>
+    </div>
+    <div class="athlete-photo frame dark">
+      <img alt="" src="assets/img-03.jpg" onerror="picFallback(this,'athlete',1000,1250)">
+      <span class="img-label">Athlete Action Shot · Placeholder</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER LINE -->
+<section class="section founder" id="founder" data-screen-label="Founder Line">
+  <div class="section-head">
+    <div class="lead">
+      <span class="kicker">Always In Stock</span>
+      <h2>Founder <em>line</em></h2>
+    </div>
+    <a href="#" class="view-all mono">Always Live →</a>
+  </div>
+  <div class="grid grid-3">
+    <a class="card">
+      <div class="frame dark"><img alt="" src="assets/img-07.jpg" onerror="picFallback(this,'f1',800,1000)"><span class="img-label">Crew · A1</span></div>
+      <div class="card-meta"><span class="name">Foundation Crewneck</span><span class="price">$78</span></div>
+    </a>
+    <a class="card">
+      <div class="frame"><img alt="" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&h=1000&q=80" onerror="picFallback(this,'f2',800,1000)"><span class="img-label">Tee · A2</span></div>
+      <div class="card-meta"><span class="name">Everyday Essential Tee</span><span class="price">$42</span></div>
+    </a>
+    <a class="card">
+      <div class="frame dark"><img alt="" src="assets/img-01.jpg" onerror="picFallback(this,'f3',800,1000)"><span class="img-label">Jogger · A3</span></div>
+      <div class="card-meta"><span class="name">Standard Issue Jogger</span><span class="price">$86</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- EMAIL SIGNUP -->
+<section class="signup" data-screen-label="Email Signup">
+  <div class="signup-eyebrow">10% Off Your First Order</div>
+  <h2>Get the next drop <em>first.</em></h2>
+  <p>One email when a new drop or athlete launches. Nothing else.</p>
+  <form class="signup-form" onsubmit="return false;">
+    <input type="email" placeholder="your@email.com" aria-label="Email address">
+    <button type="submit">Subscribe →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" data-screen-label="Footer">
+  <div class="footer-row">
+    <a href="#" class="wordmark">EL<span class="three">3</span>VATEE</a>
+    <nav class="footer-links">
+      <a href="#">Shipping</a>·<a href="#">Returns</a>·<a href="#">Contact</a>·<a href="#">Terms</a>
+    </nav>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.3.07 1.69.07 4.9s0 3.6-.07 4.9c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.3.06-1.69.07-4.9.07s-3.6 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.21 15.6 2.2 15.21 2.2 12s0-3.6.07-4.9c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.4 2.21 8.79 2.2 12 2.2zm0 1.62c-3.15 0-3.52.01-4.76.07-1.15.05-1.77.24-2.18.4-.55.22-.94.47-1.35.88-.41.41-.66.8-.88 1.35-.16.41-.35 1.03-.4 2.18-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.05 1.15.24 1.77.4 2.18.22.55.47.94.88 1.35.41.41.8.66 1.35.88.41.16 1.03.35 2.18.4 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c1.15-.05 1.77-.24 2.18-.4.55-.22.94-.47 1.35-.88.41-.41.66-.8.88-1.35.16-.41.35-1.03.4-2.18.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.05-1.15-.24-1.77-.4-2.18a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.18-.4-1.24-.06-1.61-.07-4.76-.07zm0 2.76a5.42 5.42 0 1 1 0 10.84 5.42 5.42 0 0 1 0-10.84zm0 8.94a3.52 3.52 0 1 0 0-7.04 3.52 3.52 0 0 0 0 7.04zm6.91-9.15a1.27 1.27 0 1 1-2.54 0 1.27 1.27 0 0 1 2.54 0z"></path></svg></a>
+      <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.1v12.34a2.54 2.54 0 0 1-2.54 2.45 2.54 2.54 0 0 1-2.53-2.54 2.54 2.54 0 0 1 3.32-2.42V9.66a5.66 5.66 0 0 0-.79-.06A5.65 5.65 0 0 0 4.27 15.25 5.65 5.65 0 0 0 9.92 20.9a5.65 5.65 0 0 0 5.65-5.65V9.01a7.32 7.32 0 0 0 4.27 1.37V7.28a4.28 4.28 0 0 1-3.24-1.46z"></path></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.53 3h3.07l-6.7 7.66L21.75 21h-6.18l-4.84-6.33L5.2 21H2.13l7.17-8.2L2.25 3h6.34l4.38 5.79L17.53 3zm-1.08 16.17h1.7L7.62 4.74H5.8l10.65 14.43z"></path></svg></a>
+    </div>
+  </div>
+  <div class="footer-legal">© 2026 El3vatee</div>
+</footer>
+
+<script>
+  // Photo fallback: if a stock image fails to load, fall back to a real
+  // Lorem Picsum photo (seeded, deterministic) so the page never shows broken images.
+  function picFallback(img, seed, w, h){
+    if(img.dataset.fb) return;       // only once — avoid loops
+    img.dataset.fb = '1';
+    img.src = 'https://picsum.photos/seed/el3v-' + seed + '/' + w + '/' + h;
+  }
+
+  // Sticky nav solid-after-scroll
+  (function(){
+    var nav = document.getElementById('nav');
+    function onScroll(){
+      if(window.scrollY > window.innerHeight * 0.6){ nav.classList.add('solid'); }
+      else{ nav.classList.remove('solid'); }
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+
+  // Scroll reveal — elements fade + rise in once, with per-group stagger.
+  (function(){
+    if(!('IntersectionObserver' in window)) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var groups = [];
+    document.querySelectorAll('.section-head').forEach(function(h){
+      var lead = h.querySelector('.lead'); var va = h.querySelector('.view-all');
+      if(lead) groups.push([lead]); if(va) groups.push([va]);
+    });
+    document.querySelectorAll('.grid').forEach(function(g){
+      groups.push(Array.prototype.slice.call(g.querySelectorAll('.card')));
+    });
+    var ht = document.querySelector('.hero-text'); if(ht) groups.push(Array.prototype.slice.call(ht.children));
+    var at = document.querySelector('.athlete-text'); if(at) groups.push(Array.prototype.slice.call(at.children));
+    var ap = document.querySelector('.athlete-photo'); if(ap) groups.push([ap]);
+    var su = document.querySelector('.signup'); if(su) groups.push(Array.prototype.slice.call(su.children));
+    var fr = document.querySelector('.footer-row'); if(fr) groups.push([fr]);
+
+    var all = [];
+    groups.forEach(function(items){
+      items.forEach(function(el,i){
+        el.classList.add('reveal');
+        el.dataset.revDelay = (i * 90);
+        all.push(el);
+      });
+    });
+    // Track scroll direction so reveals enter from the matching side:
+    // scrolling down → rise up from below; scrolling up → settle down from above.
+    var lastY = window.scrollY, goingDown = true;
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(Math.abs(y - lastY) > 2){ goingDown = y > lastY; lastY = y; }
+    }, { passive:true });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var d = +e.target.dataset.revDelay || 0;
+        if(e.isIntersecting){
+          setTimeout(function(){ e.target.classList.add('in'); }, d);
+        } else {
+          // arm the next entrance from the edge it will re-enter through
+          e.target.style.setProperty('--revY', goingDown ? '-28px' : '28px');
+          e.target.classList.remove('in');
+        }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    all.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+
+</body></html>
